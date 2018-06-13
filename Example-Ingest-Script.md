@@ -31,7 +31,7 @@
 #' @examples
 #' *Provide an example using a sample file added to inst/extdata*
 
-ingest_*data_description*() <-
+ingest_*data_description* <-
   function(*parameter.name*, 
             header.info = TRUE, 
             header.info.name = "*data_description*_header"){
