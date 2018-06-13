@@ -1,7 +1,7 @@
 ## Create an ingest function
 1. Fork this repository
 1. Copy the template below into a blank R script
-2. Update items surrounded by asterisks (*)
+2. Update items surrounded by asterisks (*). If a data file does not include non-data header information the `header.info` and `header.info.name` parameters can be removed.
 3. Save the script as function_name.R in the R folder
 4. Create and run tests for your function
 5. Follow [contributing guidelines](https://github.com/jpshanno/ingestr/blob/master/CONTRIBUTING.md) and submit a pull request to incorporate your function
