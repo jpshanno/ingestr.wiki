@@ -7,7 +7,7 @@
 5. Follow [contributing guidelines](https://github.com/jpshanno/ingestr/blob/master/CONTRIBUTING.md) and submit a pull request to incorporate your function
 
 ```r
-#' Ingest *sensor/manufacturer/web data source* data 
+#' Ingest *sensor/manufacturer/web data source* Data 
 #'   
 #' \code{*function_name_here*} ingests data from *include information about the data source 
 #' including manufacturer, sensor name, file extension, version information etc* \strong{All 
