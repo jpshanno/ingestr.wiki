@@ -34,7 +34,7 @@
 ingest_*data_description* <-
   function(*parameter.name*, 
             header.info = TRUE, 
-            header.info.name = "*data_description*_header"){
+            header.info.name = "header_*data_description*"){
   *Import Function Code*
   }
 ```
