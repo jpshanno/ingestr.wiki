@@ -24,7 +24,8 @@
 #'      default to header_data_description*
 #'
 #' @return *Specify what this function returns. Ingest functions should return a data.frame. Provide 
-#'      any description of the data that may be necessary.*
+#'      any description of the data that may be necessary.* If header.info = TRUE a data.frame is 
+#'      created in the parent environment of the function.
 #'
 #' @export
 #'
