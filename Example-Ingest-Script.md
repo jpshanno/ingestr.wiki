@@ -21,7 +21,7 @@
 #'      logical, etc.) and refer to the Details section if more explanation is required*
 #' @param header.info A logical indicating if header information is written to a separate data frame
 #' @param header.info.name A character indicating the object name for the metadata data.frame. *Should 
-#'      default to data_description_header*
+#'      default to header_data_description*
 #'
 #' @return *Specify what this function returns. Ingest functions should return a data.frame. Provide 
 #'      any description of the data that may be necessary.*
