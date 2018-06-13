@@ -1,19 +1,30 @@
-Adapted from information in Hadley Wickham's [R Packages book](http://r-pkgs.had.co.nz/).
-
-Below is a template for new ingest functions. Item inside ** should be updated by the function author.
+## Create an ingest function
+1. Fork this repository
+1. Copy the template below into a blank R script
+2. Update items surrounded by asterisks (*)
+3. Save the script as function_name.R in the R folder
+4. Create and run tests for your function
+5. Follow [contributing guidelines](https://github.com/jpshanno/ingestr/blob/master/CONTRIBUTING.md) and submit a pull request to incorporate your function
 
 ```r
 #' Ingest *sensor/manufacturer/web data source* data 
 #'   
-#' \code{*function_name_here*} ingests data from *include information about the data source including manufacturer, sensor name, file extension, version information etc* \strong{All ingest functions use the source file name as an identifying column to track provenance and relate data and metadata read from files.}
+#' \code{*function_name_here*} ingests data from *include information about the data source 
+#' including manufacturer, sensor name, file extension, version information etc* \strong{All 
+#' ingest functions use the source file name as an identifying column to track provenance 
+#' and relate data and metadata read from files.}
 #' 
-#' *Details of parameter arguments and returned values and header information should be specified here.*
+#' *Details of parameter arguments and returned values and header information should be 
+#' specified here.*
 #'
-#' @param *parmeter.name The parameter description should include accepted class (numeric, logical, etc.) and refer to the Details section if more explanation is required*
+#' @param *parmeter.name The parameter description should include accepted class (numeric, 
+#'      logical, etc.) and refer to the Details section if more explanation is required*
 #' @param header.info A logical indicating if header information is written to a separate data frame
-#' @param header.info.name A character indicating the object name for the metadata data.frame. *Should default to data_description_header*
+#' @param header.info.name A character indicating the object name for the metadata data.frame. *Should 
+#'      default to data_description_header*
 #'
-#' @return *Specify what this function returns. Ingest functions should return a data.frame. Provide any description of the data that may be necessary.*
+#' @return *Specify what this function returns. Ingest functions should return a data.frame. Provide 
+#'      any description of the data that may be necessary.*
 #'
 #' @export
 #'
@@ -21,7 +32,11 @@ Below is a template for new ingest functions. Item inside ** should be updated b
 #' *Provide an example using a sample file added to inst/extdata*
 
 ingest_*data_description*() <-
-  function(*parameter.name*, header.info = TRUE, header.info.name = "*data_description*_header"){
+  function(*parameter.name*, 
+            header.info = TRUE, 
+            header.info.name = "*data_description*_header"){
   *Import Function Code*
-}
+  }
 ```
+
+Adapted from information in Hadley Wickham's [R Packages book](http://r-pkgs.had.co.nz/).
