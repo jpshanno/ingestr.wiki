@@ -41,13 +41,24 @@ ingest_*data_description* <-
            header.info.name = "header_*data_description*"){
 
     # Check parameter inputs
+      *ingestr contains non-exported functions found in internals.R that can be
+      used to check the class of values supplied to parameter arguments. These
+      functions include all_charcter(), all_logical(), all_numeric(), and
+      all_list(). Examples of these functions can be seen in injest_campbell.R
+      and injest_pdo.R.
 
     # Read in data and format to a data frame
+
       data <- *Read in the data using whatever tools are necessary (delmited, xml,
                etc.) and format to a single dataframe retainng exisiting column names.
                Any standard columns provided by the manufacturer (e.g. TIMESTAMP) should
                be retained and converted to the correct format (e.g. POSIXct) if it is a
                standard feature of the datafile.*
+
+    # Add source information to data
+
+      data$input_source <-
+                 *file.name/path as a charcter. Should be an argument in the injest function*
 
     # Read in and format the header data
       if(header.info){
