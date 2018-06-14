@@ -4,41 +4,72 @@
 2. Update items surrounded by asterisks (*). If a data file does not include non-data header information the `header.info` and `header.info.name` parameters can be removed.
     - The input data source must be appended as a column to the data and header information in a column named "input_source"
 3. Save the script as function_name.R in the R folder
-4. Create and run tests for your function
-5. Follow [contributing guidelines](https://github.com/jpshanno/ingestr/blob/master/CONTRIBUTING.md) and submit a pull request to incorporate your function
+4. Save an example dataset in inst/Example_Data
+5. Create and run tests for your function
+6. Follow [contributing guidelines](https://github.com/jpshanno/ingestr/blob/master/CONTRIBUTING.md) and submit a pull request to incorporate your function
 
 ```r
-#' Ingest *sensor/manufacturer/web data source* Data 
-#'   
-#' \code{*function_name_here*} ingests data from *include information about the data source 
-#' including manufacturer, sensor name, file extension, version information etc* \strong{All 
-#' ingest functions use the source file name as an identifying column to track provenance 
+#' Ingest *sensor/manufacturer/web data source* Data
+#'
+#' \code{ingest_*data_description*} ingests data from *include information about the data source
+#' including manufacturer, sensor name, file extension, version information etc* \strong{All
+#' ingest functions use the source file name as an identifying column to track provenance
 #' and relate data and metadata read from files.}
-#' 
-#' *Details of parameter arguments and returned values and header information should be 
+#'
+#' *Details of parameter arguments and returned values and header information should be
 #' specified here.*
 #'
-#' @param *parmeter.name The parameter description should include accepted class (numeric, 
+#' @param *parmeter.name The parameter description should include accepted class (numeric,
 #'      logical, etc.) and refer to the Details section if more explanation is required*
 #' @param header.info A logical indicating if header information is written to a separate data frame
-#' @param header.info.name A character indicating the object name for the metadata data.frame. *Should 
+#' @param header.info.name A character indicating the object name for the metadata data.frame. *Should
 #'      default to header_data_description*
 #'
-#' @return *Specify what this function returns. Ingest functions should return a data.frame. Provide 
-#'      any description of the data that may be necessary.* If header.info = TRUE a data.frame is 
+#' @return *Specify what this function returns. Ingest functions should return a data.frame. Provide
+#'      any description of the data that may be necessary.* If header.info = TRUE a data.frame is
 #'      created in the parent environment of the function.
 #'
 #' @export
 #'
 #' @examples
-#' *Provide an example using a sample file added to inst/extdata*
+#' *data_description*_file <- system.file("extdata", *Example_File*, package = "ingestr")
+#' ingest_*data_description*(file.name = *data_description*_file)
 
 ingest_*data_description* <-
-  function(*parameter.name*, 
-            header.info = TRUE, 
-            header.info.name = "header_*data_description*"){
-  *Import Function Code*
+  function(*parameter.name*,
+           header.info = TRUE,
+           header.info.name = "header_*data_description*"){
+
+    # Check parameter inputs
+
+    # Read in data and format to a data frame
+      data <- *Read in the data using whatever tools are necessary (delmited, xml,
+               etc.) and format to a single dataframe retainng exisiting column names.
+               Any standard columns provided by the manufacturer (e.g. TIMESTAMP) should
+               be retained and converted to the correct format (e.g. POSIXct) if it is a
+               standard feature of the datafile.*
+
+    # Read in and format the header data
+      if(header.info){
+        header_info <- *Read in the header data using whatever tools are necessary
+                        (delmited, xml, etc.) and format to a single dataframe
+                        using supplied manufacturer names where possible.*
+
+        # Export header information to the parent environment
+
+        assign(x = header.info.name,
+               value = header_info,
+               envir = parent.frame())
+
+        message(paste("The metadata were returned as the data.frame",
+                header.info.name))
+
+      utils::str(header_info)
+      }
+
+    return(data)
   }
+
 ```
 
 Adapted from information in Hadley Wickham's [R Packages book](http://r-pkgs.had.co.nz/).
