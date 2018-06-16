@@ -14,16 +14,17 @@
 #' \code{ingest_*data_description*} ingests data from *include information about the data source
 #' including manufacturer, sensor name, file extension, version information etc* \strong{All
 #' ingest functions use the source file name as an identifying column to track provenance
-#' and relate data and metadata read from files.}
+#' and relate data and metadata read from files. Please check that you have unique file names."}
 #'
-#' *Details of parameter arguments and returned values and header information should be
+#' *Any relevant details of parameter arguments and returned values and header information should be
 #' specified here.*
 #'
+#' @param input.source
+#' @param header. info A logical indicating if header information is written to a separate data frame
+#' @param header.info.name A character indicating the object name for the
+#'   metadata data.frame. Defaults to "header_input.source"
 #' @param *parmeter.name The parameter description should include accepted class (numeric,
 #'      logical, etc.) and refer to the Details section if more explanation is required*
-#' @param header.info A logical indicating if header information is written to a separate data frame
-#' @param header.info.name A character indicating the object name for the metadata data.frame. *Should
-#'      default to header_data_description*
 #'
 #' @return *Specify what this function returns. Ingest functions should return a data.frame. Provide
 #'      any description of the data that may be necessary.* If header.info = TRUE a data.frame is
@@ -36,9 +37,9 @@
 #' ingest_*data_description*(file.name = *data_description*_file)
 
 ingest_*data_description* <-
-  function(*parameter.name*,
-           header.info = TRUE,
-           header.info.name = "header_*data_description*"){
+  function(header.info = TRUE,
+           header.info.name = NULL,
+           *additional parametres*){
 
     # Check parameter inputs
       *ingestr contains non-exported functions found in internals.R that can be
@@ -67,6 +68,11 @@ ingest_*data_description* <-
                         using supplied manufacturer names where possible.*
 
         # Export header information to the parent environment
+
+        header.info.name <-
+              ifelse(is.null(header.info.name),
+                     paste0("header_", basename(input.source)),
+                     header.info.name)
 
         assign(x = header.info.name,
                value = header_info,
