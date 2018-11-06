@@ -19,7 +19,7 @@
 #' *Any relevant details of parameter arguments and returned values and header information should be
 #' specified here.*
 #'
-#' @param input.source
+#' @param input.source 
 #' @param header. info A logical indicating if header information is written to a separate data frame
 #' @param *parmeter.name The parameter description should include accepted class (numeric,
 #'      logical, etc.) and refer to the Details section if more explanation is required*
@@ -34,7 +34,8 @@
 #' ingest_*data_description*(file.name = *data_description*_file)
 
 ingest_*data_description* <-
-  function(header.info = TRUE,
+  function(input.source,
+           header.info = TRUE,
            *additional parameters*){
 
     # Check parameter inputs
