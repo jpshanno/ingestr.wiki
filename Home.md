@@ -14,3 +14,12 @@ These instructions show how to build ingestr on Windows.  The basic procedure is
 7. **Click Install and Restart**.
 
 After that, `library(ingestr)` should execute without errors.
+
+## Building HTML documentation
+
+We use pkgdown to build out the docs folder. Before running `build_site`, make sure you have installed these packages or softwares:
+
+* pandoc (to handle YAML metadata in vignettes)
+* magick (to generate the favicon from logo.png) - `install.packages("magick")`
+
+When you are ready to build the documentation, run `pkgdown::build_site()`.
